@@ -1,0 +1,34 @@
+#+title: Readme
+
+* Table of contents :toc:
+- [[#about][About]]
+- [[#setup][Setup]]
+- [[#improvements][Improvements]]
+
+* About
+A small proof of concept python script to scrape a website for articles, and use a trained dataset, to suggest articles if they are "good enough", using machine learning.
+
+* Setup
+The script assumes there is a json file with rated articles, and it has been tokenized (Check script for tokenization, so that it is similar).
+The structure of the json must be like this:
+#+begin_src json
+{"id": 1, "text": ["danmark", "seneste", "tid", "vanskeligt", "skaffe", "hækkerup"], "annotations": [{"label": 1, "user": 1}], "meta": {}, "annotation_approver": null}
+#+end_src
+Where "id" is specific to every article and "label" is the rating of the article. Where 1 is not interesting and 2 is very interesting.
+
+The script accepts a similarity of "0.525", which is the Cosine "distance" Relation, which means smaller = more similar.
+
+And if the article we check against has, lets say 10, similar articles in the training set, and their average rating ("Annotation label") is above 1.5, the article is accepted and suggested to the user.
+
+The script looks like this when succesfully running.
+[[/images/running.png]]
+
+Note that the predetermined link to the article site has been narrowed a lot for testing purposes.
+The extraction of article data is also very simplified and should perhaps be specific for whatever sites you scrape.
+
+* Improvements
+- More rated articles for the trained dataset
+  - When we have a bigger set, save the model so the script doesn't train every run.
+- Output articles to Rss/Html when accepted
+- Add more article sources
+- Calculate/Reason better for "similarity" and "average_annotation"
