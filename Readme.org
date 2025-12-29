@@ -15,13 +15,14 @@ The structure of the json must be like this:
 {"id": 1, "text": ["danmark", "seneste", "tid", "vanskeligt", "skaffe", "hækkerup"], "annotations": [{"label": 1, "user": 1}], "meta": {}, "annotation_approver": null}
 #+end_src
 Where "id" is specific to every article and "label" is the rating of the article. Where 1 is not interesting and 2 is very interesting.
+The file: Rated_Articles in the repo is the json setup before tokenization and the Rated_articles_Tokenized is after.
 
 The script accepts a similarity of "0.525", which is the Cosine "distance" Relation, which means smaller = more similar.
 
 And if the article we check against has, lets say 10, similar articles in the training set, and their average rating ("Annotation label") is above 1.5, the article is accepted and suggested to the user.
 
 The script looks like this when succesfully running.
-[[/images/running.png]]
+[[/images/Running.png]]
 
 Note that the predetermined link to the article site has been narrowed a lot for testing purposes.
 The extraction of article data is also very simplified and should perhaps be specific for whatever sites you scrape.
